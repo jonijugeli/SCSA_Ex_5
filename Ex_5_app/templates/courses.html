@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+
+    <h1>Courses</h1>
+
+    <!-- Add Course Form -->
+    <h3 class="mt-4">Add Course</h3>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-primary" type="submit">Add Course</button>
+    </form>
+
+    <hr>
+
+    <!-- List of Courses -->
+    <h3>Course List</h3>
+    <ul class="list-group mt-3">
+        {% for course in courses %}
+            <li class="list-group-item">
+                <strong>{{ course.name }}</strong><br>
+                <span>{{ course.description }}</span>
+            </li>
+        {% empty %}
+            <li class="list-group-item">No courses available.</li>
+        {% endfor %}
+    </ul>
+
+</div>
+{% endblock %}
